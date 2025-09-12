@@ -1,19 +1,25 @@
-import { Text, View, TextInput, StyleSheet,ImageBackground,Button} from "react-native";
+import { Link } from "expo-router";
+import { Button, ImageBackground, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function Index() {
   return (
   
     <ImageBackground style={styles.kite} source={require('../assets/images/kiteLogin.jpg')} resizeMode="cover">
-      <View >
-        <Text style={styles.title}>Kite or Knot</Text>
-      </View>
-      <View style={styles.login}>
+      <KeyboardAvoidingView behavior={Platform.OS === 'android' ? 'padding' : 'height'}>
+        <View >
+          <Text style={styles.title}>Kite or Knot</Text>
+          <Link href={"/home"}>
+              <Button title="for now"></Button>
+          </Link> 
           <TextInput placeholder="Username" style={styles.inputBox}></TextInput>
           <TextInput placeholder="Password" style={styles.inputBox}></TextInput>
-          <Button
-            title="Login"
-            />
-      </View>
+            <Button title="Login"/>
+            <Text>Or</Text>
+            <Link href={"/signUp"}>
+              <Button title="Sign Up"/> 
+            </Link>
+        </View>
+      </KeyboardAvoidingView>
     </ImageBackground>
   );
 
